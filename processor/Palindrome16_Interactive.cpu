@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Machine [
+<!ELEMENT Machine (PunctChar*,Field*,Register*,ConditionBit*,RAM*,Set*,Test*,Increment*,Logical*,Arithmetic*,TransferRtoR*,Decode*,SetCondBit*,MemoryAccess*,IO*,End,FetchSequence,MachineInstruction*,HighlightingInfo,LoadingInfo,IndexingInfo,ProgramCounterInfo)>
+<!ATTLIST Machine name CDATA #REQUIRED>
+<!ELEMENT PunctChar EMPTY>
+<!ATTLIST PunctChar char CDATA #REQUIRED use CDATA #REQUIRED>
+<!ELEMENT Field EMPTY>
+<!ATTLIST Field defaultValue CDATA #REQUIRED id ID #REQUIRED name CDATA #REQUIRED numBits CDATA #REQUIRED relativity CDATA #REQUIRED signed CDATA #REQUIRED type CDATA #REQUIRED>
+<!ELEMENT Register EMPTY>
+<!ATTLIST Register id ID #REQUIRED initialValue CDATA #REQUIRED name CDATA #REQUIRED readOnly CDATA #REQUIRED width CDATA #REQUIRED>
+<!ELEMENT ConditionBit EMPTY>
+<!ATTLIST ConditionBit bit CDATA #REQUIRED halt CDATA #REQUIRED id ID #REQUIRED name CDATA #REQUIRED register IDREF #REQUIRED>
+<!ELEMENT RAM EMPTY>
+<!ATTLIST RAM cellSize CDATA #REQUIRED id ID #REQUIRED length CDATA #REQUIRED name CDATA #REQUIRED>
+<!ELEMENT Set EMPTY>
+<!ATTLIST Set id ID #REQUIRED name CDATA #REQUIRED numBits CDATA #REQUIRED register IDREF #REQUIRED start CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT Test EMPTY>
+<!ATTLIST Test comparison CDATA #REQUIRED id ID #REQUIRED name CDATA #REQUIRED numBits CDATA #REQUIRED omission CDATA #REQUIRED register IDREF #REQUIRED start CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT Increment EMPTY>
+<!ATTLIST Increment delta CDATA #REQUIRED id ID #REQUIRED name CDATA #REQUIRED register IDREF #REQUIRED>
+<!ELEMENT Logical EMPTY>
+<!ATTLIST Logical destination IDREF #REQUIRED id ID #REQUIRED name CDATA #REQUIRED source1 IDREF #REQUIRED source2 IDREF #REQUIRED type CDATA #REQUIRED>
+<!ELEMENT Arithmetic EMPTY>
+<!ATTLIST Arithmetic destination IDREF #REQUIRED id ID #REQUIRED name CDATA #REQUIRED source1 IDREF #REQUIRED source2 IDREF #REQUIRED type CDATA #REQUIRED>
+<!ELEMENT TransferRtoR EMPTY>
+<!ATTLIST TransferRtoR dest IDREF #REQUIRED destStartBit CDATA #REQUIRED id ID #REQUIRED name CDATA #REQUIRED numBits CDATA #REQUIRED source IDREF #REQUIRED srcStartBit CDATA #REQUIRED>
+<!ELEMENT Decode EMPTY>
+<!ATTLIST Decode id ID #REQUIRED ir IDREF #REQUIRED name CDATA #REQUIRED>
+<!ELEMENT SetCondBit EMPTY>
+<!ATTLIST SetCondBit bit IDREF #REQUIRED id ID #REQUIRED name CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT MemoryAccess EMPTY>
+<!ATTLIST MemoryAccess address IDREF #REQUIRED data IDREF #REQUIRED direction CDATA #REQUIRED id ID #REQUIRED memory IDREF #REQUIRED name CDATA #REQUIRED>
+<!ELEMENT IO EMPTY>
+<!ATTLIST IO name CDATA #REQUIRED direction CDATA #REQUIRED type CDATA #REQUIRED buffer IDREF #REQUIRED connection CDATA #REQUIRED id ID #REQUIRED>
+<!ELEMENT End EMPTY>
+<!ATTLIST End id ID #REQUIRED>
+<!ELEMENT FetchSequence (Microinstruction*)>
+<!ELEMENT Microinstruction EMPTY>
+<!ATTLIST Microinstruction microRef IDREF #REQUIRED>
+<!ELEMENT MachineInstruction (Microinstruction*)>
+<!ATTLIST MachineInstruction assemblyColors CDATA #REQUIRED assemblyFormat CDATA #REQUIRED instructionColors CDATA #REQUIRED instructionFormat CDATA #REQUIRED name CDATA #REQUIRED opcode CDATA #REQUIRED>
+<!ELEMENT HighlightingInfo (RegisterRAMPair*)>
+<!ELEMENT RegisterRAMPair EMPTY>
+<!ATTLIST RegisterRAMPair dynamic CDATA #REQUIRED ram IDREF #REQUIRED register IDREF #REQUIRED>
+<!ELEMENT LoadingInfo EMPTY>
+<!ATTLIST LoadingInfo ram IDREF #REQUIRED startingAddress CDATA #REQUIRED>
+<!ELEMENT IndexingInfo EMPTY>
+<!ATTLIST IndexingInfo indexFromRight CDATA #REQUIRED>
+<!ELEMENT ProgramCounterInfo EMPTY>
+<!ATTLIST ProgramCounterInfo programCounter IDREF #REQUIRED>
+]>
+<Machine name="Palindrome16Interactive">
+  <PunctChar char="!" use="symbol"/>
+  <PunctChar char="#" use="symbol"/>
+  <PunctChar char="$" use="symbol"/>
+  <PunctChar char="%" use="symbol"/>
+  <PunctChar char="&amp;" use="symbol"/>
+  <PunctChar char="^" use="symbol"/>
+  <PunctChar char="_" use="symbol"/>
+  <PunctChar char="`" use="symbol"/>
+  <PunctChar char="*" use="symbol"/>
+  <PunctChar char="?" use="symbol"/>
+  <PunctChar char="@" use="symbol"/>
+  <PunctChar char="~" use="symbol"/>
+  <PunctChar char="+" use="symbol"/>
+  <PunctChar char="-" use="symbol"/>
+  <PunctChar char="(" use="token"/>
+  <PunctChar char=")" use="token"/>
+  <PunctChar char="," use="token"/>
+  <PunctChar char="/" use="token"/>
+  <PunctChar char="=" use="token"/>
+  <PunctChar char="\" use="token"/>
+  <PunctChar char="[" use="token"/>
+  <PunctChar char="]" use="token"/>
+  <PunctChar char="{" use="token"/>
+  <PunctChar char="|" use="token"/>
+  <PunctChar char="}" use="token"/>
+  <PunctChar char="." use="pseudo"/>
+  <PunctChar char=":" use="label"/>
+  <PunctChar char=";" use="comment"/>
+  <Field name="op" type="required" numBits="4" relativity="absolute" defaultValue="0" signed="false" id="f_op"/>
+  <Field name="addr" type="required" numBits="12" relativity="absolute" defaultValue="0" signed="false" id="f_addr"/>
+  <Field name="pad" type="ignored" numBits="12" relativity="absolute" defaultValue="0" signed="false" id="f_pad"/>
+  <Register name="PC" width="12" initialValue="0" readOnly="false" id="r_PC"/>
+  <Register name="MAR" width="12" initialValue="0" readOnly="false" id="r_MAR"/>
+  <Register name="MDR" width="16" initialValue="0" readOnly="false" id="r_MDR"/>
+  <Register name="IR" width="16" initialValue="0" readOnly="false" id="r_IR"/>
+  <Register name="ACC" width="16" initialValue="0" readOnly="false" id="r_ACC"/>
+  <Register name="SPA" width="12" initialValue="512" readOnly="false" id="r_SPA"/>
+  <Register name="SPB" width="12" initialValue="768" readOnly="false" id="r_SPB"/>
+  <Register name="Z" width="1" initialValue="0" readOnly="false" id="r_Z"/>
+  <Register name="N" width="1" initialValue="0" readOnly="false" id="r_N"/>
+  <Register name="H" width="1" initialValue="0" readOnly="false" id="r_H"/>
+  <ConditionBit name="Zero" bit="0" register="r_Z" halt="false" id="b_Z"/>
+  <ConditionBit name="Negative" bit="0" register="r_N" halt="false" id="b_N"/>
+  <ConditionBit name="HaltFlag" bit="0" register="r_H" halt="true" id="b_H"/>
+  <RAM name="RAM" length="4096" cellSize="16" id="ram"/>
+  <Set name="ACC_clear" id="m_ACC_clear" register="r_ACC" start="0" numBits="16" value="0"/>
+  <Set name="MAR_input_pointer" id="m_MAR_input_pointer" register="r_MAR" start="0" numBits="12" value="98"/>
+  <Test name="skip_if_ACC_nonzero" id="m_skip_if_ACC_nonzero" register="r_ACC" start="0" numBits="16" comparison="NE" value="0" omission="1"/>
+  <Test name="skip_if_Z_clear" id="m_skip_if_Z_clear" register="r_Z" start="0" numBits="1" comparison="EQ" value="0" omission="1"/>
+  <Test name="skip_if_Z_set" id="m_skip_if_Z_set" register="r_Z" start="0" numBits="1" comparison="EQ" value="1" omission="1"/>
+  <Test name="skip_unless_SYS_0" id="m_sys_test0" register="r_IR" start="4" numBits="12" comparison="NE" value="0" omission="2"/>
+  <Test name="skip_unless_SYS_1" id="m_sys_test1" register="r_IR" start="4" numBits="12" comparison="NE" value="1" omission="7"/>
+  <Test name="skip_unless_SYS_2" id="m_sys_test2" register="r_IR" start="4" numBits="12" comparison="NE" value="2" omission="2"/>
+  <Test name="skip_unless_SYS_3" id="m_sys_test3" register="r_IR" start="4" numBits="12" comparison="NE" value="3" omission="2"/>
+  <Increment name="SPA_up" id="m_SPA_up" register="r_SPA" delta="1"/>
+  <Increment name="SPA_down" id="m_SPA_down" register="r_SPA" delta="-1"/>
+  <Increment name="SPB_up" id="m_SPB_up" register="r_SPB" delta="1"/>
+  <Increment name="SPB_down" id="m_SPB_down" register="r_SPB" delta="-1"/>
+  <Increment name="PC_up" id="m_PC_up" register="r_PC" delta="1"/>
+  <Increment name="MDR_up" id="m_MDR_up" register="r_MDR" delta="1"/>
+  <Logical name="ACC_xor" id="m_ACC_xor" type="XOR" source1="r_ACC" source2="r_MDR" destination="r_ACC"/>
+  <Arithmetic name="ACC_add" id="m_ACC_add" type="ADD" source1="r_ACC" source2="r_MDR" destination="r_ACC"/>
+  <Arithmetic name="ACC_sub" id="m_ACC_sub" type="SUBTRACT" source1="r_ACC" source2="r_MDR" destination="r_ACC"/>
+  <TransferRtoR name="PC_to_MAR" id="m_PC_to_MAR" source="r_PC" dest="r_MAR" srcStartBit="0" destStartBit="0" numBits="12"/>
+  <TransferRtoR name="MDR_to_IR" id="m_MDR_to_IR" source="r_MDR" dest="r_IR" srcStartBit="0" destStartBit="0" numBits="16"/>
+  <TransferRtoR name="IR_addr_to_MAR" id="m_IR_addr_to_MAR" source="r_IR" dest="r_MAR" srcStartBit="4" destStartBit="0" numBits="12"/>
+  <TransferRtoR name="IR_addr_to_PC" id="m_IR_addr_to_PC" source="r_IR" dest="r_PC" srcStartBit="4" destStartBit="0" numBits="12"/>
+  <TransferRtoR name="MDR_to_ACC" id="m_MDR_to_ACC" source="r_MDR" dest="r_ACC" srcStartBit="0" destStartBit="0" numBits="16"/>
+  <TransferRtoR name="ACC_to_MDR" id="m_ACC_to_MDR" source="r_ACC" dest="r_MDR" srcStartBit="0" destStartBit="0" numBits="16"/>
+  <TransferRtoR name="MDR_addr_to_MAR" id="m_MDR_addr_to_MAR" source="r_MDR" dest="r_MAR" srcStartBit="4" destStartBit="0" numBits="12"/>
+  <TransferRtoR name="IR_imm_to_ACC" id="m_IR_imm_to_ACC" source="r_IR" dest="r_ACC" srcStartBit="4" destStartBit="4" numBits="12"/>
+  <TransferRtoR name="ACC_sign_to_N" id="m_ACC_sign_to_N" source="r_ACC" dest="r_N" srcStartBit="0" destStartBit="0" numBits="1"/>
+  <TransferRtoR name="SPA_to_MAR" id="m_SPA_to_MAR" source="r_SPA" dest="r_MAR" srcStartBit="0" destStartBit="0" numBits="12"/>
+  <TransferRtoR name="SPB_to_MAR" id="m_SPB_to_MAR" source="r_SPB" dest="r_MAR" srcStartBit="0" destStartBit="0" numBits="12"/>
+  <Decode name="decode" id="m_decode" ir="r_IR"/>
+  <SetCondBit name="Z_clear" id="m_Z_clear" bit="b_Z" value="0"/>
+  <SetCondBit name="Z_set" id="m_Z_set" bit="b_Z" value="1"/>
+  <SetCondBit name="halt_set" id="m_halt_set" bit="b_H" value="1"/>
+  <MemoryAccess name="mem_read" id="m_mem_read" direction="read" memory="ram" data="r_MDR" address="r_MAR"/>
+  <MemoryAccess name="mem_write" id="m_mem_write" direction="write" memory="ram" data="r_MDR" address="r_MAR"/>
+  <IO name="read_ASCII" direction="input" type="ascii" buffer="r_ACC" connection="[Console]" id="m_read_ascii"/>
+  <IO name="print_integer" direction="output" type="integer" buffer="r_ACC" connection="[Console]" id="m_print_integer"/>
+  <IO name="print_ASCII" direction="output" type="ascii" buffer="r_ACC" connection="[Console]" id="m_print_ascii"/>
+  <End id="m_end"/>
+  <FetchSequence>
+    <Microinstruction microRef="m_PC_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_PC_up"/>
+    <Microinstruction microRef="m_MDR_to_IR"/>
+    <Microinstruction microRef="m_decode"/>
+  </FetchSequence>
+  <MachineInstruction name="SYS" opcode="0" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_sys_test0"/>
+    <Microinstruction microRef="m_halt_set"/>
+    <Microinstruction microRef="m_end"/>
+    <Microinstruction microRef="m_sys_test1"/>
+    <Microinstruction microRef="m_read_ascii"/>
+    <Microinstruction microRef="m_MAR_input_pointer"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_addr_to_MAR"/>
+    <Microinstruction microRef="m_ACC_to_MDR"/>
+    <Microinstruction microRef="m_mem_write"/>
+    <Microinstruction microRef="m_end"/>
+    <Microinstruction microRef="m_sys_test2"/>
+    <Microinstruction microRef="m_print_integer"/>
+    <Microinstruction microRef="m_end"/>
+    <Microinstruction microRef="m_sys_test3"/>
+    <Microinstruction microRef="m_print_ascii"/>
+    <Microinstruction microRef="m_end"/>
+    <Microinstruction microRef="m_halt_set"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="LOAD" opcode="1" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_to_ACC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="STORE" opcode="2" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_ACC_to_MDR"/>
+    <Microinstruction microRef="m_mem_write"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="ADD" opcode="3" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_ACC_add"/>
+    <Microinstruction microRef="m_Z_clear"/>
+    <Microinstruction microRef="m_skip_if_ACC_nonzero"/>
+    <Microinstruction microRef="m_Z_set"/>
+    <Microinstruction microRef="m_ACC_sign_to_N"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="SUB" opcode="4" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_ACC_sub"/>
+    <Microinstruction microRef="m_Z_clear"/>
+    <Microinstruction microRef="m_skip_if_ACC_nonzero"/>
+    <Microinstruction microRef="m_Z_set"/>
+    <Microinstruction microRef="m_ACC_sign_to_N"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="JMP" opcode="5" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_PC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="JZ" opcode="6" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_skip_if_Z_clear"/>
+    <Microinstruction microRef="m_IR_addr_to_PC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="JNZ" opcode="7" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_skip_if_Z_set"/>
+    <Microinstruction microRef="m_IR_addr_to_PC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="PUSHA" opcode="8" instructionFormat="op pad" assemblyFormat="op" instructionColors="-6691073 -660560" assemblyColors="-6691073">
+    <Microinstruction microRef="m_SPA_to_MAR"/>
+    <Microinstruction microRef="m_ACC_to_MDR"/>
+    <Microinstruction microRef="m_mem_write"/>
+    <Microinstruction microRef="m_SPA_up"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="POPA" opcode="9" instructionFormat="op pad" assemblyFormat="op" instructionColors="-6691073 -660560" assemblyColors="-6691073">
+    <Microinstruction microRef="m_SPA_down"/>
+    <Microinstruction microRef="m_SPA_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_to_ACC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="PUSHB" opcode="a" instructionFormat="op pad" assemblyFormat="op" instructionColors="-6691073 -660560" assemblyColors="-6691073">
+    <Microinstruction microRef="m_SPB_to_MAR"/>
+    <Microinstruction microRef="m_ACC_to_MDR"/>
+    <Microinstruction microRef="m_mem_write"/>
+    <Microinstruction microRef="m_SPB_up"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="POPB" opcode="b" instructionFormat="op pad" assemblyFormat="op" instructionColors="-6691073 -660560" assemblyColors="-6691073">
+    <Microinstruction microRef="m_SPB_down"/>
+    <Microinstruction microRef="m_SPB_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_to_ACC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="XOR" opcode="c" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_ACC_xor"/>
+    <Microinstruction microRef="m_Z_clear"/>
+    <Microinstruction microRef="m_skip_if_ACC_nonzero"/>
+    <Microinstruction microRef="m_Z_set"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="LOADI" opcode="d" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_ACC_clear"/>
+    <Microinstruction microRef="m_IR_imm_to_ACC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="LOADX" opcode="e" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_to_ACC"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <MachineInstruction name="INC" opcode="f" instructionFormat="op addr" assemblyFormat="op addr" instructionColors="-6691073 -660560" assemblyColors="-6691073 -660560">
+    <Microinstruction microRef="m_IR_addr_to_MAR"/>
+    <Microinstruction microRef="m_mem_read"/>
+    <Microinstruction microRef="m_MDR_up"/>
+    <Microinstruction microRef="m_mem_write"/>
+    <Microinstruction microRef="m_end"/>
+  </MachineInstruction>
+  <HighlightingInfo>
+    <RegisterRAMPair register="r_PC" ram="ram" dynamic="true"/>
+  </HighlightingInfo>
+  <LoadingInfo ram="ram" startingAddress="0"/>
+  <IndexingInfo indexFromRight="false"/>
+  <ProgramCounterInfo programCounter="r_PC"/>
+</Machine>

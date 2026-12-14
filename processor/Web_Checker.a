@@ -1,0 +1,322 @@
+; MirrorGuard: input via SYS 1, numeric RESULT via SYS 2, explicit newline via SYS 3.
+LOADI 256
+STORE PTR_F
+LOADI 0
+STORE COUNT
+STORE LEFT
+LOADI 2
+STORE RESULT
+readloop: LOAD PTR_F
+SUB LIMIT
+JZ invalid
+SYS 1
+XOR HASH
+JZ scaninit
+INC PTR_F
+JMP readloop
+scaninit: LOADI 256
+STORE PTR_F
+forward: LOAD PTR_F
+SUB LIMIT
+JZ invalid
+LOADX PTR_F
+STORE TEMP
+XOR HASH
+JZ backinit
+LOAD TEMP
+PUSHA
+INC PTR_F
+INC COUNT
+JMP forward
+backinit: LOAD COUNT
+SUB zero
+JZ yes
+STORE LEFT
+LOAD PTR_F
+SUB ONE
+STORE PTR_B
+backward: LOADX PTR_B
+PUSHB
+LOAD PTR_B
+SUB ONE
+STORE PTR_B
+LOAD LEFT
+SUB ONE
+STORE LEFT
+JNZ backward
+LOAD COUNT
+STORE LEFT
+compare: POPA
+STORE TEMP
+POPB
+XOR TEMP
+JNZ no
+LOAD LEFT
+SUB ONE
+STORE LEFT
+JNZ compare
+yes: LOADI 0
+STORE RESULT
+JMP display
+no: LOADI 1
+STORE RESULT
+JMP display
+invalid: LOADI 2
+STORE RESULT
+display: LOAD RESULT
+SYS 2
+LOADI 10
+SYS 3
+SYS 0
+; Pad to address 96; PTR_F=98 and RESULT=102.
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+HASH: .data 1 35
+ONE: .data 1 1
+PTR_F: .data 1 0
+PTR_B: .data 1 0
+COUNT: .data 1 0
+TEMP: .data 1 0
+RESULT: .data 1 2
+LEFT: .data 1 0
+LIMIT: .data 1 320
+zero: .data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
+.data 1 0
